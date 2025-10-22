@@ -1,13 +1,13 @@
+import '../styles/Header.css'
+import {Link} from "react-router-dom";
+
 function Header() {
     return (
         <header className="app-header">
-            <div className="container">
-                <h1>
-                    {/* Un lien pour revenir à l'accueil */}
-                    <a href="/">SensorTech</a>
-                </h1>
-                {/* mode sombre */}
-            </div>
+            <Link to="/" className="title-link">
+                <h1 className="title">SensorTech PWA</h1>
+            </Link>
+            {/* TODO: Bouton Mode Sombre */}
         </header>
     );
 }

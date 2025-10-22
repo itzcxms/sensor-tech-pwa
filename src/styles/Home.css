@@ -1,0 +1,72 @@
+.home-container {
+    display: grid; /* On utilise Grid Layout */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Colonnes responsives */
+    gap: 2rem; /* Espace entre les cartes */
+}
+
+/* On n'a plus besoin de .column */
+
+.items-list { /* Conteneur pour les cartes */
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem; /* Espace entre les cartes */
+}
+
+.item-card { /* Style de la carte */
+    background-color: #2a2a2a;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.item-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.item-card a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.item-card .device-id { /* Style pour l'ID */
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #eee;
+    margin-bottom: 0.5rem;
+}
+
+.item-card .details { /* Conteneur pour les détails */
+    font-size: 0.9em;
+    color: #bbb;
+}
+
+.item-card .battery-warning { /* Style pour l'avertissement batterie */
+    color: #ffcc80;
+    font-weight: bold;
+    margin-left: 0.5rem;
+}
+
+/* Styles mode clair */
+@media (prefers-color-scheme: light) {
+    .item-card {
+        background-color: #ffffff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .item-card:hover {
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+    .item-card .device-id {
+        color: #333;
+    }
+    .item-card .details {
+        color: #666;
+    }
+    .item-card .battery-warning {
+        color: #ffa726;
+    }
+}

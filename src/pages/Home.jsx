@@ -48,19 +48,24 @@ function Home() {
 
     // affichage normal
     return (
+        // Utilise la classe principale du container
         <div className="home-container">
-            {/* Colonne des Sondes */}
-            <section className="column">
+            {/* Section Sondes */}
+            <section>
                 <h2>Sondes ({sondes.length})</h2>
                 {sondes.length > 0 ? (
-                    <ul>
+                    // Utilise la classe pour la liste
+                    <ul className="items-list">
                         {sondes.map(sonde => (
-                            <li key={sonde._id}>
+                            // Utilise la classe pour chaque carte
+                            <li key={sonde._id} className="item-card">
                                 <Link to={`/sonde/${sonde._id}`}>
-                                    {/* Utilise device_id s'il existe, sinon l'ID mongo */}
-                                    {sonde.device_id || sonde._id}
-                                    {/* Affiche la hauteur si dispo */}
-                                    {sonde.haut && ` - Hauteur: ${sonde.haut}`}
+                                    {/* Utilise les classes pour les détails */}
+                                    <div className="device-id">{sonde.device_id || sonde._id}</div>
+                                    <div className="details">
+                                        {sonde.haut && `Hauteur: ${sonde.haut}`}
+                                        {sonde.received_at && ` | Reçu le: ${new Date(sonde.received_at).toLocaleString()}`}
+                                    </div>
                                 </Link>
                             </li>
                         ))}
@@ -70,20 +75,23 @@ function Home() {
                 )}
             </section>
 
-            {/* Colonne des Toilettes */}
-            <section className="column">
+            {/* Section Toilettes */}
+            <section>
                 <h2>Toilettes ({toilettes.length})</h2>
                 {toilettes.length > 0 ? (
-                    <ul>
+                    <ul className="items-list">
                         {toilettes.map(toilette => (
-                            <li key={toilette._id}>
+                            <li key={toilette._id} className="item-card">
                                 <Link to={`/toilette/${toilette._id}`}>
-                                    {/* Utilise device_id s'il existe, sinon l'ID mongo */}
-                                    {toilette.device_id || toilette._id}
-                                    {/* Affiche l'état d'occupation */}
-                                    - État: {toilette.occupancy || 'N/A'}
-                                    {/* Indicateur de batterie faible */}
-                                    {toilette.battery < 20 && ' ⚠️ Batterie faible'}
+                                    <div className="device-id">{toilette.device_id || toilette._id}</div>
+                                    <div className="details">
+                                        État: {toilette.occupancy === 'occupied' ? 'Occupé 🔴' : 'Libre 🟢'}
+                                        {typeof toilette.battery === 'number' && ` | Batterie: ${toilette.battery}%`}
+                                        {/* Utilise la classe pour l'avertissement */}
+                                        {toilette.battery < 20 && (
+                                            <span className="battery-warning">⚠️ Faible</span>
+                                        )}
+                                    </div>
                                 </Link>
                             </li>
                         ))}

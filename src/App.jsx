@@ -2,13 +2,13 @@ import { Routes, Route } from "react-router-dom";
 import './styles/App.css'
 import Home from './pages/Home';
 import DetailPage from './pages/DetailPage';
-{/*import Header from './components/Header';*/}
+import Header from './components/Header';
 
 function App() {
 
   return (
     <>
-        {/*<Header />*/}
+        <Header />
 
         <main>
             <Routes>
