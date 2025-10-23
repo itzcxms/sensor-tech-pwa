@@ -3,6 +3,15 @@ import {fetchSonde, fetchToilette} from "../api/sensors.js";
 import { useParams, Link } from 'react-router-dom';
 import '../styles/DetailPage.css';
 
+/**
+ * Composant de la page de détails.
+ * Affiche les informations détaillées pour un appareil (sonde ou toilette)
+ * en fonction de l'ID passé dans l'URL et du type passé en prop.
+ *
+ * @param {Object} props - Les propriétés du composant.
+ * @param {'sonde' | 'toilette'} props.type - Le type d'appareil à afficher.
+ * @returns {JSX.Element} La page de détails.
+ */
 function DetailPage({ type }) {
     const { id } = useParams();
     const [item, setItem] = useState(null);
@@ -25,7 +34,7 @@ function DetailPage({ type }) {
                 else {
                     throw new Error("Erreur")
                 }
-                setItem(data.data);
+                setItem(data);
             }
             catch (err) {
                 console.error("Erreur lors du chargement", err);

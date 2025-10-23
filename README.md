@@ -1,16 +1,70 @@
-# React + Vite
+# SensorTech PWA
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Cette application est une **Progressive Web App (PWA)** conçue avec React et Vite. Son objectif est de surveiller et d'afficher l'état de capteurs IoT, spécifiquement des "sondes" et des "toilettes" connectées, en interrogeant une API distante.
 
-Currently, two official plugins are available:
+L'application est conçue pour être performante, installable et fonctionner hors-ligne grâce à un Service Worker.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Technologies Principales
 
-## React Compiler
+* **Framework :** React 19.1.1
+* **Build Tool :** Vite 7.1.7
+* **Routing :** `react-router-dom` 7.9.4 (pour la navigation entre les pages)
+* **Requêtes HTTP :** `axios` 1.12.2 (configuré dans `src/api/sensors.js`)
+* **PWA :** `vite-plugin-pwa` 1.1.0
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Fonctionnalités
 
-## Expanding the ESLint configuration
+* **Tableau de bord :** La page d'accueil affiche deux listes distinctes pour les "Sondes" et les "Toilettes", avec un résumé de leur état (hauteur, état d'occupation, niveau de batterie).
+* **Vue Détaillée :** Chaque appareil est cliquable et mène à une page de détails affichant toutes les informations remontées par l'API pour cet appareil.
+* **Responsive Design :** L'interface utilise CSS Grid Layout pour s'adapter à différentes tailles d'écran.
+* **Thème Sombre/Clair :** L'application respecte les préférences système de l'utilisateur (`prefers-color-scheme`) pour le thème d'affichage.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Fonctionnalités PWA (Progressive Web App)
+
+Le projet est configuré comme une PWA via `vite-plugin-pwa`.
+
+* **Installable :** L'application inclut un `manifest.json` permettant de l'ajouter à l'écran d'accueil sur mobile et bureau.
+* **Support Hors-ligne :** Un Service Worker est généré par Workbox pour mettre en cache les ressources de l'application.
+* **Stratégies de Cache :**
+    * **Pages (Documents) :** `NetworkFirst`. Tente de récupérer la version réseau en premier, et utilise le cache si hors-ligne.
+    * **Assets (JS, CSS) :** `StaleWhileRevalidate`. Sert les assets depuis le cache pour un chargement instantané, tout en les mettant à jour en arrière-plan.
+    * **Images :** `CacheFirst`. Les images sont servies depuis le cache.
+* **Fallback Hors-ligne :** Si l'utilisateur est hors-ligne et tente d'accéder à une page non cachée, il est redirigé vers `offline.html`.
+* **Mise à jour automatique :** Le Service Worker est configuré pour se mettre à jour automatiquement dès qu'une nouvelle version est détectée (`registerType: "autoUpdate"`).
+
+## Installation et Démarrage
+
+1.  **Clonez le dépôt :**
+
+    ```bash
+    git clone [URL_DU_DEPOT]
+    cd sensor-tech-pwa
+    ```
+
+2.  **Installez les dépendances :**
+
+    ```bash
+    npm install
+    ```
+
+3.  **Configurez l'API :**
+    Créez un fichier `.env.local` à la racine du projet en copiant le modèle `.env.example`.
+
+    ```.env
+    VITE_API_URL=https://iot.olasserre.dev-campus.fr
+    ```
+
+    *Note : L'URL de l'API est configurée dans `src/api/sensors.js`.*
+
+4.  **Lancez le serveur de développement :**
+
+    ```bash
+    npm run dev
+    ```
+
+## Scripts Disponibles
+
+* `npm run dev` : Lance le serveur de développement Vite.
+* `npm run build` : Construit l'application pour la production (génère le dossier `dist` et le Service Worker).
+* `npm run lint` : Lance ESLint pour vérifier la qualité du code.
+* `npm run preview` : Lance un serveur local pour prévisualiser le build de production.

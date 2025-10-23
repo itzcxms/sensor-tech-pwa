@@ -5,25 +5,43 @@ const api = axios.create({
     timeout: 8000,
 });
 
-// GET /api/sondes — Liste toutes les sondes
+/**
+ * Récupère la liste de toutes les sondes.
+ * @async
+ * @returns {Promise<Object>} La réponse de l'API contenant la liste des sondes.
+ */
 export async function fetchSondes() {
     const { data } = await api.get("/api/sondes");
     return data;
 }
 
-// GET /api/sondes — Détails sonde (par id)
+/**
+ * Récupère les détails d'une sonde spécifique par son ID.
+ * @async
+ * @param {string} id - L'identifiant unique de la sonde.
+ * @returns {Promise<Object>} La réponse de l'API contenant les détails de la sonde.
+ */
 export async function fetchSonde(id) {
     const { data } = await api.get(`/api/sondes/${id}`);
     return data;
 }
 
-// GET /api/toilettes - Liste toilettes
+/**
+ * Récupère la liste de toutes les toilettes.
+ * @async
+ * @returns {Promise<Object>} La réponse de l'API contenant la liste des toilettes.
+ */
 export async function fetchToilettes() {
     const { data } = await api.get("/api/toilettes");
     return data;
 }
 
-// GET /api/toilettes/:id - Détails toilette (par id)
+/**
+ * Récupère les détails d'une toilette spécifique par son ID.
+ * @async
+ * @param {string} id - L'identifiant unique de la toilette.
+ * @returns {Promise<Object>} La réponse de l'API contenant les détails de la toilette.
+ */
 export async function fetchToilette(id) {
     const { data } = await api.get(`/api/toilettes/${id}`);
     return data;

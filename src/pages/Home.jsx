@@ -4,6 +4,12 @@ import { Link } from 'react-router-dom';
 import '../styles/Home.css'
 import {fetchSondes, fetchToilettes} from "../api/sensors.js";
 
+/**
+ * Composant de la page d'accueil.
+ * Affiche les listes des sondes et des toilettes récupérées depuis l'API.
+ * Gère les états de chargement et d'erreur.
+ * @returns {JSX.Element} La page d'accueil.
+ */
 function Home() {
     const [sondes, setSondes] = useState([]);
     const [toilettes, setToilettes] = useState([]);
